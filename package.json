@@ -1,0 +1,21 @@
+{
+  "name": "pitstop-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ПитСтоп — автономная платформа геймификации офлайн-мероприятий и сбора контактов (MVP)",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w shared && npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run build -w shared && npm run test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
