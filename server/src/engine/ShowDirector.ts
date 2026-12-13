@@ -108,7 +108,10 @@ export class ShowDirector {
   private customOrigin?: string;
 
   constructor(config: EventConfig, db: PitStopDatabase, emitter: ShowEmitter) {
-    this.config = structuredClone(config);
+    this.config = {
+      ...structuredClone(config),
+      showSubtitles: config.showSubtitles ?? true,
+    };
     this.db = db;
     this.emitter = emitter;
   }
@@ -132,7 +135,10 @@ export class ShowDirector {
   }
 
   updateConfig(next: EventConfig): void {
-    this.config = structuredClone(next);
+    this.config = {
+      ...structuredClone(next),
+      showSubtitles: next.showSubtitles ?? true,
+    };
     this.db.saveEvent(this.config);
     this.broadcastSnapshot();
   }
@@ -432,6 +438,12 @@ export class ShowDirector {
     }
   }
 
+  toggleSubtitles(showSubtitles: boolean): void {
+    this.config.showSubtitles = showSubtitles;
+    this.db.saveEvent(this.config);
+    this.broadcastSnapshot();
+  }
+
   togglePause(): void {
     if (this.phase === 'lobby' && !this.phaseEndsAt) return;
     if (!this.paused) {
@@ -608,6 +620,7 @@ export class ShowDirector {
       phase: this.phase,
       autopilot: this.config.autopilot,
       autoFillBots: this.config.autoFillBots,
+      showSubtitles: this.config.showSubtitles ?? true,
       paused: this.paused,
       timingPreset: this.config.timingPreset,
       phaseStartedAt: this.phaseStartedAt,

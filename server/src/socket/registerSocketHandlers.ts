@@ -115,6 +115,13 @@ export function registerSocketHandlers(
       cb?.({ ok: true });
     });
 
+    socket.on('director:toggle_subtitles', ({ code, showSubtitles }, cb) => {
+      const director = rooms.getOrCreateRoomByCode(code);
+      if (!director) return cb?.({ ok: false, error: 'Комната не найдена' });
+      director.toggleSubtitles(Boolean(showSubtitles));
+      cb?.({ ok: true });
+    });
+
     socket.on('director:toggle_pause', ({ code }, cb) => {
       const director = rooms.getOrCreateRoomByCode(code);
       if (!director) return cb?.({ ok: false, error: 'Комната не найдена' });

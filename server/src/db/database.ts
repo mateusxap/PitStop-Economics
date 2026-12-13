@@ -49,18 +49,26 @@ export class PitStopDatabase {
     }
   }
 
+  private normalizeEvent(raw: EventConfig): EventConfig {
+    return {
+      ...raw,
+      code: raw.code.trim().toUpperCase(),
+      showSubtitles: raw.showSubtitles ?? true,
+    };
+  }
+
   listEvents(): EventConfig[] {
     const rows = this.db
       .prepare('SELECT config_json FROM events ORDER BY created_at ASC')
       .all() as Array<{ config_json: string }>;
-    return rows.map((r) => JSON.parse(r.config_json) as EventConfig);
+    return rows.map((r) => this.normalizeEvent(JSON.parse(r.config_json) as EventConfig));
   }
 
   getEventById(id: string): EventConfig | null {
     const row = this.db
       .prepare('SELECT config_json FROM events WHERE id = ?')
       .get(id) as { config_json: string } | undefined;
-    return row ? (JSON.parse(row.config_json) as EventConfig) : null;
+    return row ? this.normalizeEvent(JSON.parse(row.config_json) as EventConfig) : null;
   }
 
   getEventByCode(code: string): EventConfig | null {
@@ -68,14 +76,11 @@ export class PitStopDatabase {
     const row = this.db
       .prepare('SELECT config_json FROM events WHERE UPPER(code) = ?')
       .get(normalized) as { config_json: string } | undefined;
-    return row ? (JSON.parse(row.config_json) as EventConfig) : null;
+    return row ? this.normalizeEvent(JSON.parse(row.config_json) as EventConfig) : null;
   }
 
   saveEvent(event: EventConfig): void {
-    const normalized: EventConfig = {
-      ...event,
-      code: event.code.trim().toUpperCase(),
-    };
+    const normalized = this.normalizeEvent(event);
     this.db
       .prepare(`
         INSERT INTO events (id, code, config_json, created_at)

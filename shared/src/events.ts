@@ -76,6 +76,11 @@ export interface ClientToServerEvents {
     cb?: (res: AckResult) => void,
   ) => void;
 
+  'director:toggle_subtitles': (
+    payload: { code: string; showSubtitles: boolean },
+    cb?: (res: AckResult) => void,
+  ) => void;
+
   'director:toggle_pause': (
     payload: { code: string },
     cb?: (res: AckResult) => void,

@@ -527,6 +527,15 @@ export const AdminPage: React.FC = () => {
                   />
                   Авто-боты до 12 гонщиков
                 </label>
+                <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-slate-900/90 p-3 text-xs font-bold text-slate-200 sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={event.showSubtitles ?? true}
+                    onChange={(e) => setEvent({ ...event, showSubtitles: e.target.checked })}
+                    className="h-4 w-4 accent-cyan-400"
+                  />
+                  Показывать субтитры диктора сверху экрана (озвучка голосом работает независимо)
+                </label>
               </div>
 
               <div>

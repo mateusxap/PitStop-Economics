@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Bot,
+  Captions,
+  CaptionsOff,
   Flame,
   Maximize2,
   MessageSquare,
@@ -226,6 +228,11 @@ export const StagePage: React.FC<StagePageProps> = ({
     getSocket().emit('director:toggle_autopilot', { code, autopilot: !snapshot.autopilot });
   };
 
+  const toggleSubtitles = () => {
+    if (!snapshot) return;
+    getSocket().emit('director:toggle_subtitles', { code, showSubtitles: !snapshot.showSubtitles });
+  };
+
   const setPreset = (preset: TimingPresetKey) => {
     getSocket().emit('director:set_preset', { code, preset });
   };
@@ -261,7 +268,7 @@ export const StagePage: React.FC<StagePageProps> = ({
   return (
     <div className={`racing-grid-bg relative flex flex-col ${embedded ? 'h-full overflow-y-auto p-3' : 'min-h-screen p-4 md:p-6'}`}>
       {/* Top Broadcast Header */}
-      <header className="glass-panel mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+      <header className="glass-panel mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
         <div className="flex items-center gap-4">
           <BrandLogo
             companyName={snapshot.branding.companyName}
@@ -316,6 +323,19 @@ export const StagePage: React.FC<StagePageProps> = ({
               {muted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4 text-cyan-300" />}
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={toggleSubtitles}
+            className={`rounded-xl border p-1.5 transition ${
+              snapshot.showSubtitles
+                ? 'border-cyan-400/35 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25'
+                : 'border-white/10 bg-slate-900/80 text-slate-500 hover:bg-slate-800 hover:text-slate-300'
+            }`}
+            title={snapshot.showSubtitles ? 'Скрыть субтитры диктора' : 'Показать субтитры диктора'}
+          >
+            {snapshot.showSubtitles ? <Captions className="h-4 w-4" /> : <CaptionsOff className="h-4 w-4" />}
+          </button>
 
           {snapshot.phase === 'lobby' && (
             <button
@@ -378,6 +398,14 @@ export const StagePage: React.FC<StagePageProps> = ({
           )}
         </div>
       </header>
+
+      {/* Top Announcer Subtitle Strip (non-overlapping, toggleable in settings & header) */}
+      <AnnouncerSubtitle
+        caption={caption}
+        enabled={snapshot.showSubtitles}
+        compact={embedded}
+        onDisable={toggleSubtitles}
+      />
 
       {/* Spotlight Expert Question Banner (if highlighted by speaker) */}
       <AnimatePresence>
@@ -889,8 +917,6 @@ export const StagePage: React.FC<StagePageProps> = ({
         </span>
         <span className="font-mono">Комната: {snapshot.code}</span>
       </footer>
-
-      <AnnouncerSubtitle caption={caption} embedded={embedded} />
     </div>
   );
 };

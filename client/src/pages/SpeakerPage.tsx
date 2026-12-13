@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   Bot,
+  Captions,
+  CaptionsOff,
   MessageSquare,
   Monitor,
   Pause,
@@ -70,23 +72,42 @@ export const SpeakerPage: React.FC = () => {
                     {snapshot.currentRoundTitle} ({snapshot.phase})
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    sock.emit('director:toggle_autopilot', {
-                      code,
-                      autopilot: !snapshot.autopilot,
-                    })
-                  }
-                  className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black ${
-                    snapshot.autopilot
-                      ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
-                      : 'border-amber-400/50 bg-amber-500/20 text-amber-300'
-                  }`}
-                >
-                  <Zap className="h-4 w-4" />
-                  {snapshot.autopilot ? 'Автопилот ВКЛ' : 'Ручное управление'}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      sock.emit('director:toggle_subtitles', {
+                        code,
+                        showSubtitles: !snapshot.showSubtitles,
+                      })
+                    }
+                    className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black ${
+                      snapshot.showSubtitles
+                        ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-300'
+                        : 'border-white/15 bg-slate-900 text-slate-400'
+                    }`}
+                  >
+                    {snapshot.showSubtitles ? <Captions className="h-4 w-4" /> : <CaptionsOff className="h-4 w-4" />}
+                    {snapshot.showSubtitles ? 'Субтитры ВКЛ' : 'Субтитры ВЫКЛ'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      sock.emit('director:toggle_autopilot', {
+                        code,
+                        autopilot: !snapshot.autopilot,
+                      })
+                    }
+                    className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black ${
+                      snapshot.autopilot
+                        ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
+                        : 'border-amber-400/50 bg-amber-500/20 text-amber-300'
+                    }`}
+                  >
+                    <Zap className="h-4 w-4" />
+                    {snapshot.autopilot ? 'Автопилот ВКЛ' : 'Ручное управление'}
+                  </button>
+                </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">

@@ -16,6 +16,7 @@ export function createDefaultDemoEvent(): EventConfig {
     },
     autopilot: true,
     autoFillBots: true,
+    showSubtitles: true,
     minGridSize: 12,
     timingPreset: 'pitch',
     createdAt: new Date().toISOString(),

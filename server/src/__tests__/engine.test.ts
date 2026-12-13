@@ -188,6 +188,12 @@ test('ShowDirector runs full autonomous lifecycle from lobby to podium, lead cap
   assert.ok(voiceEvents.includes('race_start'));
   assert.ok(voiceEvents.includes('winner_podium'));
 
+  // 7. Verify showSubtitles setting persists and toggles cleanly
+  assert.equal(director.getSnapshot().showSubtitles, true);
+  director.toggleSubtitles(false);
+  assert.equal(director.getSnapshot().showSubtitles, false);
+  assert.equal(db.getEventByCode(event.code)?.showSubtitles, false);
+
   director.dispose();
   db.close();
 });

@@ -49,6 +49,7 @@ export interface EventConfig {
   branding: EventBranding;
   autopilot: boolean;               // true by default — fully autonomous!
   autoFillBots: boolean;            // auto-adds virtual rivals so 1+ human always gets a full race
+  showSubtitles: boolean;           // show top announcer caption bar on Stage screen
   minGridSize: number;              // e.g. 10 racers on track
   timingPreset: TimingPresetKey;
   questions: QuestionItem[];
@@ -151,6 +152,7 @@ export interface ShowSnapshot {
   phase: ShowPhase;
   autopilot: boolean;
   autoFillBots: boolean;
+  showSubtitles: boolean;
   paused: boolean;
   timingPreset: TimingPresetKey;
   phaseStartedAt: number;
